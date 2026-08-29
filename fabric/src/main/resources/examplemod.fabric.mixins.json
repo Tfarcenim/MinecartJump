@@ -7,7 +7,7 @@
     "mixins": [
     ],
     "client": [
-        "MixinTitleScreen"
+      "tfar.minecartjump.mixin.MixinTitleScreen"
     ],
     "server": [
     ],
