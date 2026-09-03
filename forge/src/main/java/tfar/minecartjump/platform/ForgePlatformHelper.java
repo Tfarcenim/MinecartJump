@@ -2,6 +2,8 @@ package tfar.minecartjump.platform;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraftforge.network.PacketDistributor;
 import tfar.minecartjump.ForgePacketHandler;
 import tfar.minecartjump.network.C2SModPacket;
 import tfar.minecartjump.network.S2CModPacket;
@@ -45,6 +47,12 @@ public class ForgePlatformHelper implements IPlatformHelper {
     public void sendToClient(S2CModPacket msg, ServerPlayer player) {
         ForgePacketHandler.sendToClient(msg,player);
     }
+
+    @Override
+    public void sendToTrackingClients(S2CModPacket msg, Entity entity) {
+        ForgePacketHandler.INSTANCE.send(PacketDistributor.TRACKING_ENTITY.with(() -> entity),msg);
+    }
+
 
     @Override
     public void sendToServer(C2SModPacket msg) {

@@ -12,6 +12,7 @@ public class PacketHandler {
 
     public static void registerPackets() {
         Services.PLATFORM.registerServerPacket(C2SInputPacket.class, C2SInputPacket::fromPacket);
+        Services.PLATFORM.registerClientPacket(S2CMinecartDataPacket.class,S2CMinecartDataPacket::new);
 
     }
 

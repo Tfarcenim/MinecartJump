@@ -26,7 +26,7 @@ public enum C2SInputPacket implements C2SModPacket{
     public void handleServer(ServerPlayer player) {
         Entity vehicle = player.getVehicle();
         if (vehicle instanceof Minecart minecart && (minecart.isOnRails() || ((MinecartDuck)minecart).getCoyoteTime()>0)) {
-            ((MinecartDuck)minecart).setForceDerail(8);
+            ((MinecartDuck)minecart).setForceDerail(16);
             minecart.addDeltaMovement(new Vec3(0,.5,0));
         }
     }
